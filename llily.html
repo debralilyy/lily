@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debra Lily's Weekly Boost</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap');
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: linear-gradient(135deg, #fbeaff, #fff9f0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+  }
+
+  h1 {
+    color: #d67ee4;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .parent-card {
+    position: relative;
+    background: linear-gradient(145deg, #fff0f5, #ffe4f0);
+    border-radius: 25px;
+    padding: 25px;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 0 25px rgba(255,182,193,0.5), 0 0 50px rgba(255,182,193,0.3);
+    animation: glowParent 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowParent {
+    0% { box-shadow: 0 0 15px rgba(255,182,193,0.3), 0 0 40px rgba(255,182,193,0.2); }
+    50% { box-shadow: 0 0 25px rgba(255,182,193,0.5), 0 0 50px rgba(255,182,193,0.3); }
+    100% { box-shadow: 0 0 15px rgba(255,182,193,0.3), 0 0 40px rgba(255,182,193,0.2); }
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(140px, auto);
+    gap: 20px;
+    justify-items: center;
+  }
+
+  .card {
+    position: relative;
+    width: 140px;
+    min-height: 140px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: floatCard 4s ease-in-out infinite alternate;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px;
+    color: #4a3f56;
+  }
+
+  .card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 14px 30px rgba(255,182,193,0.5), 0 0 30px rgba(255,255,255,0.5);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -6px; left: -6px; right: -6px; bottom: -6px;
+    border-radius: 20px;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  @keyframes floatCard {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+  }
+
+  .day-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .day-message {
+    font-size: 12px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 10px;
+    padding: 6px 4px;
+  }
+
+  .footer {
+    margin-top: 25px;
+    padding: 15px 20px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fff0f5, #ffe4f0);
+    text-align: center;
+    font-weight: 700;
+    color: #d67ee4;
+    font-size: 16px;
+    box-shadow: 0 6px 20px rgba(255,182,193,0.3), 0 0 15px rgba(255,182,193,0.2);
+    animation: glowFooter 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowFooter {
+    0% { box-shadow: 0 6px 15px rgba(255,182,193,0.2), 0 0 10px rgba(255,182,193,0.1); }
+    50% { box-shadow: 0 6px 20px rgba(255,182,193,0.3), 0 0 15px rgba(255,182,193,0.2); }
+    100% { box-shadow: 0 6px 15px rgba(255,182,193,0.2), 0 0 10px rgba(255,182,193,0.1); }
+  }
+
+  .star, .page-sparkle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .star {
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+
+  .page-sparkle {
+    opacity: 0.8;
+    animation: floatPage 8s linear infinite, twinklePage 2s infinite alternate;
+    box-shadow: 0 0 8px 3px rgba(255,255,255,0.7);
+  }
+
+  @keyframes floatPage {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(50px, -20px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @keyframes twinklePage {
+    0% {opacity: 0.3;}
+    50% {opacity: 1;}
+    100% {opacity: 0.3;}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="parent-card">
+  <h1>Debra Lily’s Weekly Boost ✨💖</h1>
+
+  <div class="cards-grid">
+    <div class="card" id="card-mon" style="background: linear-gradient(135deg,#FFDAB9,#FFE4E1);">
+      <div class="day-title">Monday 💛</div>
+      <div class="day-message">Daring & Lovely: Start the week bold, knowing your heart shines bright.</div>
+    </div>
+    <div class="card" id="card-tue" style="background: linear-gradient(135deg,#E6E6FA,#D8BFD8);">
+      <div class="day-title">Tuesday 🌟</div>
+      <div class="day-message">Determined & Light: Keep moving forward with strength and positivity.</div>
+    </div>
+    <div class="card" id="card-wed" style="background: linear-gradient(135deg,#FFF0F5,#FFE4F0);">
+      <div class="day-title">Wednesday 🌸</div>
+      <div class="day-message">Dreamer & Limitless: Your imagination and courage know no bounds.</div>
+    </div>
+    <div class="card" id="card-thu" style="background: linear-gradient(135deg,#F0FFF0,#98FB98);">
+      <div class="day-title">Thursday 🫶</div>
+      <div class="day-message">Delightful & Loyal: Spread kindness and stay true to yourself.</div>
+    </div>
+    <div class="card" id="card-fri" style="background: linear-gradient(135deg,#FFFACD,#FAFAD2);">
+      <div class="day-title">Friday 💖</div>
+      <div class="day-message">Driven & Loving: Finish the week strong, with warmth and passion.</div>
+    </div>
+    <div class="card" id="card-sat" style="background: linear-gradient(135deg,#E0FFFF,#AFEEEE);">
+      <div class="day-title">Saturday ✨</div>
+      <div class="day-message">Dynamic & Luminescent: Shine in everything you do and embrace your energy.</div>
+    </div>
+    <div class="card" id="card-sun" style="background: linear-gradient(135deg,#FFE4B5,#FFDAB9);">
+      <div class="day-title">Sunday 🌷</div>
+      <div class="day-message">Divine & Lively: Rest, recharge, and celebrate the amazing you.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  💫 You are strong, sweet, and unstoppable. Keep shining, Debra! ✨🌸💖
+</div>
+
+<script>
+const cards = document.querySelectorAll('.card');
+
+// Orbiting glowing stars per child card
+cards.forEach(card => {
+  const starCount = 10;
+  const stars = [];
+
+  for(let i=0;i<starCount;i++){
+    const star = document.createElement('div');
+    star.classList.add('star');
+    const size = Math.random()*3+2;
+    star.style.width = star.style.height = size+'px';
+    star.dataset.radius = Math.random()*20 + 12;
+    star.dataset.angle = Math.random()*360;
+    star.dataset.speed = Math.random()*1+0.2;
+    star.dataset.color1 = '#fff';
+    star.dataset.color2 = '#ffe4e1';
+    star.style.backgroundColor = star.dataset.color1;
+    card.appendChild(star);
+    stars.push(star);
+  }
+
+  function animateStars(){
+    stars.forEach(star => {
+      star.dataset.angle = (parseFloat(star.dataset.angle)+parseFloat(star.dataset.speed))%360;
+      const angleRad = star.dataset.angle*(Math.PI/180);
+      const radius = star.dataset.radius;
+      const x = card.clientWidth/2 + radius*Math.cos(angleRad) - star.offsetWidth/2;
+      const y = card.clientHeight/2 + radius*Math.sin(angleRad) - star.offsetHeight/2;
+      star.style.left = x+'px';
+      star.style.top = y+'px';
+      star.style.boxShadow = 0 0 ${size*2}px 1px ${star.style.backgroundColor};
+    });
+    requestAnimationFrame(animateStars);
+  }
+  animateStars();
+});
+
+// Page-wide floating sparkles
+const colors = ['#FFDAB9','#E6E6FA','#FFF0F5','#F0FFF0','#FFFACD','#E0FFFF','#FFE4B5'];
+const totalPageSparkles = 50;
+for(let i=0;i<totalPageSparkles;i++){
+  const sparkle = document.createElement('div');
+  sparkle.classList.add('page-sparkle');
+  const size = Math.random()*5+2;
+  sparkle.style.width = sparkle.style.height = size+'px';
+  sparkle.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+  sparkle.style.top = Math.random()*window.innerHeight+'px';
+  sparkle.style.left = Math.random()*window.innerWidth+'px';
+  sparkle.style.animationDuration = (Math.random()*5+6)+'s';
+  sparkle.style.animationDelay = Math.random()*5+'s';
+  sparkle.style.boxShadow = 0 0 ${size*2}px 1px ${sparkle.style.backgroundColor};
+  document.body.appendChild(sparkle);
+}
+</script>
+
+</body>
+</html>
